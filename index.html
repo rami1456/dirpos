@@ -184,6 +184,17 @@ dialog h3{font-size:22px}
 dialog p{color:var(--muted);margin:8px 0 18px}
 dialog .btn{width:100%}
 dialog .close{margin-top:10px;color:var(--muted);font-weight:700;min-height:44px}
+.dl{display:none;margin-top:14px}
+.dl.on{display:block}
+.dl .track{height:14px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.dl .fill{height:100%;width:0;background:var(--orange);border-radius:999px;transition:width .2s}
+.dl .pct{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;color:var(--muted)}
+.dl .btn{width:100%;margin-top:14px}
+.dl .hint{color:var(--muted);font-size:14px;font-weight:600;margin-top:10px;text-align:center}
+.inapp{display:none;margin-top:14px;padding:14px;border:1px solid var(--orange);border-radius:18px;text-align:center}
+.inapp.on{display:block}
+.inapp p{margin:0 0 12px;color:var(--text,#fff);font-weight:700}
+.inapp .btn{width:100%}
 
 @media (min-width:900px){
   .links{display:flex}
@@ -476,6 +487,17 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
     <button class="btn b-main" type="submit"><svg class="ic"><use href="#dl"/></svg>حمّل التطبيق</button>
     <div class="msg" id="leadMsg" role="status" aria-live="polite"></div>
   </form>
+  <div class="dl" id="dlBox">
+    <div class="track"><div class="fill" id="dlFill"></div></div>
+    <div class="pct"><span id="dlText">راهو يتحمّل...</span><span id="dlPct" dir="ltr">0%</span></div>
+    <a class="btn b-main" id="dlInstall" style="display:none" download="DIR_POS.apk"><svg class="ic"><use href="#dl"/></svg>اضغط للتثبيت</a>
+    <div class="hint" id="dlHint" style="display:none">من بعد اضغط <b>فتح</b> لي يطلع تحت، ومن بعد <b>Installer</b>.</div>
+    <a class="btn b-line" id="dlDirect" style="display:none">حمّل مباشرة</a>
+  </div>
+  <div class="inapp" id="inapp">
+    <p>التحميل ما يخدمش داخل تيك توك ولا فيسبوك. حلّ الصفحة في Chrome وكمّل من تما.</p>
+    <a class="btn b-main" id="inappGo">حلّ في Chrome</a>
+  </div>
   <button class="close" type="button" onclick="this.closest('dialog').close()">رجوع</button>
 </dialog>
 
@@ -511,26 +533,75 @@ const lead = $('leadForm'), leadMsg = $('leadMsg');
 const fieldOk = (el, ok) => { el.closest('.fld').classList.toggle('bad', !ok); return ok; };
 lead.addEventListener('change', e => e.target.closest('.fld')?.classList.remove('bad'));
 lead.addEventListener('input', e => e.target.closest('.fld')?.classList.remove('bad'));
+// The download inside the page: a bar from 0 to 100%, then one tap installs.
+const inApp = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|trill/i.test(navigator.userAgent);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const back = new URLSearchParams(location.search); back.set('trial', '1');
+const chromeUrl = 'intent://' + location.host + location.pathname + '?' + back + '#Intent;scheme=https;package=com.android.chrome;end';
+$('inappGo').href = isAndroid ? chromeUrl : location.href;
+let downloading = false;
+async function download(url) {
+  const dl = $('dlBox'), fill = $('dlFill'), pct = $('dlPct'), text = $('dlText');
+  const install = $('dlInstall'), hint = $('dlHint'), direct = $('dlDirect');
+  dl.classList.add('on'); lead.style.display = 'none';
+  direct.href = url;
+  if (downloading) return;
+  downloading = true;
+  try {
+    const r = await fetch(url);
+    if (!r.ok || !r.body) throw new Error('http');
+    const total = +r.headers.get('content-length') || 0;
+    const reader = r.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      if (total) {
+        const p = Math.min(100, Math.floor(got * 100 / total));
+        fill.style.width = p + '%'; pct.textContent = p + '%';
+      } else pct.textContent = Math.round(got / 1048576) + ' MB';
+    }
+    const blob = new Blob(parts, {type: 'application/vnd.android.package-archive'});
+    install.href = URL.createObjectURL(blob);
+    fill.style.width = '100%'; pct.textContent = '100%';
+    text.textContent = 'كمل التحميل ✅';
+    install.style.display = ''; hint.style.display = '';
+    install.click();
+  } catch (err) {
+    text.textContent = 'التحميل حبس. اضغط هنا وكمّل:';
+    direct.style.display = '';
+  } finally { downloading = false; }
+}
+
+// Name + phone, saved in Google Sheets once per phone number, then the download
 lead.addEventListener('submit', async e => {
   e.preventDefault();
   const f = lead.elements, phone = f.phone.value.replace(/\D/g, '');
   const ok = [fieldOk(f.name, f.name.value.trim().length >= 2), fieldOk(f.phone, /^0[567]\d{8}$/.test(phone)), fieldOk(f.shop, !!f.shop.value)].every(Boolean);
   if (!ok) { lead.querySelector('.bad input, .bad select')?.focus(); return; }
   const btn = lead.querySelector('button[type=submit]');
+  if (btn.disabled) return;
   btn.disabled = true; btn.textContent = 'لحظة...';
-  try {
-    await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams({name:f.name.value.trim(), phone, shop:f.shop.value})});
-  } catch (err) {}
-  leadMsg.className = 'msg ok';
-  leadMsg.textContent = 'التحميل بدا ✅ كي يكمل، افتح الملف ونصّب التطبيق.';
+  let sent = '';
+  try { sent = localStorage.getItem('dirpos_lead') || ''; } catch (err) {}
+  if (sent !== phone) {
+    try {
+      await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams({name:f.name.value.trim(), phone, shop:f.shop.value})});
+      try { localStorage.setItem('dirpos_lead', phone); } catch (err) {}
+    } catch (err) {}
+    track('SubmitForm', 'Lead', {content_name:f.shop.value, value:7900, currency:'DZD'});
+  }
   btn.disabled = false; btn.innerHTML = '<svg class="ic"><use href="#dl"/></svg>حمّل التطبيق';
-  // Food shops get the app with the ready product catalogue, the others without it.
-  track('SubmitForm', 'Lead', {content_name:f.shop.value, value:7900, currency:'DZD'});
+  // Inside TikTok / Facebook / Instagram the download does not work: Chrome.
+  if (inApp) { lead.style.display = 'none'; $('inapp').classList.add('on'); return; }
   track('Download', null, {content_name:f.shop.value});
   try { window.fbq && fbq('trackCustom', 'Download', {content_name:f.shop.value}); } catch (e) {}
-  const url = f.shop.value === 'مواد غذائية' ? APK_URL : APK_GENERAL_URL;
-  setTimeout(() => { location.href = url; }, 400);
+  // Food shops get the app with the ready product catalogue, the others without it.
+  download(f.shop.value === 'مواد غذائية' ? APK_URL : APK_GENERAL_URL);
 });
+// Opened again in Chrome from the in-app browser: the form opens at once.
+if (new URLSearchParams(location.search).get('trial') === '1' && box.showModal) setTimeout(() => box.showModal(), 300);
 
 // Sticky download button on phones, hidden while the main button is on screen
 const bar = $('bar'), mainBtn = document.querySelector('.js-trial');
