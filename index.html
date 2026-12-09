@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DIR POS — لوجيسيال كامل للمحل في تليفونك</title>
-<meta name="description" content="DIR POS: لوجيسيال للمحلات في الجزائر يخدم في التليفون. بيع بالباركود، مخزون، ديون، فواتير وملصقات. جرّب 3 أيام مجانا، 7900 دج مدى الحياة.">
-<meta property="og:title" content="DIR POS — لوجيسيال كامل للمحل في تليفونك">
-<meta property="og:description" content="جرّب 3 أيام مجانا. 7900 دج مدى الحياة، بلا اشتراك.">
+<title>DIR POS — لوجيسيال كامل للمحل: هاتف، بيسي، ولا الزوج</title>
+<meta name="description" content="DIR POS: لوجيسيال للمحلات في الجزائر يخدم في التليفون. بيع بالباركود، مخزون، ديون، فواتير وملصقات. في الهاتف بـ 7900 دج، في البيسي بـ 8900 دج، ولا الزوج بـ 10900 دج، مدى الحياة.">
+<meta property="og:title" content="DIR POS — لوجيسيال كامل للمحل: هاتف، بيسي، ولا الزوج">
+<meta property="og:description" content="هاتف 7900 دج · بيسي 8900 دج · بيسي + هاتف 10900 دج. مدى الحياة، بلا اشتراك.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/icon.png">
 <meta name="twitter:card" content="summary">
@@ -196,7 +196,32 @@ dialog .close{margin-top:10px;color:var(--muted);font-weight:700;min-height:44px
 .inapp p{margin:0 0 12px;color:var(--text,#fff);font-weight:700}
 .inapp .btn{width:100%}
 
+/* 3 plans */
+.tiers{display:grid;gap:22px;margin-top:40px;text-align:start}
+.tier{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 22px 22px;display:flex;flex-direction:column}
+.tier.best{border:2px solid var(--orange);background:linear-gradient(180deg,rgba(240,90,10,.14),var(--card) 45%)}
+.tier .ribbon{position:absolute;top:-14px;inset-inline-start:22px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.tier .devs{display:flex;gap:8px;color:var(--orange2)}
+.tier .devs svg{width:30px;height:30px}
+.tier h3{font-size:24px;margin-top:12px}
+.tier .for{color:var(--muted);font-weight:600;margin-top:2px}
+.tier .amount{display:flex;align-items:baseline;gap:8px;margin-top:16px;direction:ltr;justify-content:flex-end}
+.tier .amount b{font-size:54px;font-weight:800;line-height:1}
+.tier .amount small{font-size:20px;font-weight:800;color:var(--orange2)}
+.tier .amount s{color:var(--muted);font-size:20px;font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.tier .once{color:var(--muted);font-weight:600;font-size:15px}
+.tier ul{list-style:none;display:grid;gap:10px;margin:18px 0 22px}
+.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.tier li .ic{color:var(--green);margin-top:3px}
+.tier .go{margin-top:auto;display:grid;gap:8px}
+.tier .go .btn{width:100%}
+.tier .how{color:var(--muted);font-size:14px;font-weight:600;text-align:center}
+.b-ms{background:#fff;color:#0b0b0b}
+.shops{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:30px auto 0}
+.shops img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:22px}
 @media (min-width:900px){
+  .shops{grid-template-columns:repeat(3,1fr)}
+  .tiers{grid-template-columns:repeat(3,1fr);align-items:stretch}
   .links{display:flex}
   .two{grid-template-columns:1fr 1fr}
   .steps,.cards3{grid-template-columns:repeat(3,1fr)}
@@ -236,19 +261,21 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
   <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 017 0M5 13a10 10 0 015.5-2.8M19 13a10 10 0 00-2-1.5M12 20h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 017.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ms" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z" fill="currentColor"/></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <a class="skip" href="#main">روح للمحتوى</a>
-<div class="topbar">عرض محدود: DIR POS بـ <span class="num">7900</span> دج برك، مدى الحياة. <a href="#order">حمّل دروك</a></div>
+<div class="topbar">DIR POS مدى الحياة، بلا اشتراك: من <span class="num">7900</span> دج. <a href="#order">شوف العروض</a></div>
 
 <header class="nav">
   <div class="wrap">
     <a href="#main" aria-label="DIR POS"><img src="img/logo-wide.webp" alt="DIR POS" width="520" height="174"></a>
     <nav class="links" aria-label="القائمة">
-      <a href="#features">المميزات</a><a href="#how">كيفاش يخدم</a><a href="#order">السعر</a><a href="#faq">الأسئلة</a>
+      <a href="#features">المميزات</a><a href="#how">كيفاش يخدم</a><a href="#order">العروض</a><a href="#faq">الأسئلة</a>
     </nav>
-    <a class="btn b-main" href="#order">حمّل التطبيق</a>
+    <a class="btn b-main" href="#order">شوف العروض</a>
   </div>
 </header>
 
@@ -258,31 +285,70 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
     <div class="wrap">
       <span class="badge"><svg class="ic"><use href="#gift"/></svg>تخلص مرة وحدة، وتخدم بيه مدى الحياة</span>
       <h1>عندك تجارة؟<br><span>صدقني رح تتمتع كي تجربنا</span></h1>
-      <p class="lead">لوجيسيال كامل للمحل في تليفونك. بلا اشتراك شهري ولا سنوي.</p>
+      <p class="lead">لوجيسيال كامل للمحل: في التليفون، في البيسي، ولا الزوج مربوطين. بلا اشتراك شهري ولا سنوي.</p>
 
-      <div class="offer">
-        <span class="ribbon">عرض محدود</span>
-        <h2>رخصة DIR POS كاملة</h2>
-        
-        <div class="price"><s id="oldPrice">11000</s><b id="bigPrice">7900</b><small>DA</small></div>
-        <p class="once">دفعة وحدة، والرخصة مفعلة مدى الحياة</p>
-        <ul class="incl">
-          <li><svg class="ic"><use href="#ok"/></svg>كامل المميزات مفتوحة، بلا حدود</li>
-          <li><svg class="ic"><use href="#ok"/></svg>آلاف المنتجات جاهزة بصورها والباركود تاعها</li>
-          <li><svg class="ic"><use href="#ok"/></svg>طباعة الفواتير وملصقات الباركود</li>
-          <li><svg class="ic"><use href="#ok"/></svg>دعم عبر الواتساب</li>
-          <li><svg class="ic"><use href="#ok"/></svg>التحديثات مجانا</li>
-        </ul>
+      <div class="tiers">
+        <article class="tier">
+          <div class="devs"><svg><use href="#phone"/></svg></div>
+          <h3>نسخة الهاتف</h3>
+          <p class="for">المحل كامل في تليفونك</p>
+          <div class="amount"><b class="num">7900</b><small>DA</small></div>
+          <p class="once">دفعة وحدة، مدى الحياة</p>
+          <ul>
+            <li><svg class="ic"><use href="#ok"/></svg>بيع بكاميرا التليفون، مخزون، ديون</li>
+            <li><svg class="ic"><use href="#ok"/></svg>كل عامل بكود PIN تاعو، وما يشوفش مداخيلك</li>
+            <li><svg class="ic"><use href="#ok"/></svg>طباعة الفواتير والملصقات بالبلوتوث</li>
+            <li><svg class="ic"><use href="#ok"/></svg>يخدم بلا إنترنت</li>
+          </ul>
+          <div class="go">
+            <button class="btn b-main js-trial" type="button"><svg class="ic"><use href="#dl"/></svg>جرّب مجانا 3 أيام</button>
+            <p class="how">التحميل يبدا مباشرة في تليفونك</p>
+          </div>
+        </article>
 
+        <article class="tier">
+          <div class="devs"><svg><use href="#pc"/></svg></div>
+          <h3>نسخة البيسي</h3>
+          <p class="for">للكاس: شاشة كبيرة وكلافيي</p>
+          <div class="amount"><b class="num">8900</b><small>DA</small></div>
+          <p class="once">دفعة وحدة، مدى الحياة</p>
+          <ul>
+            <li><svg class="ic"><use href="#ok"/></svg>كل المميزات في بيسي Windows</li>
+            <li><svg class="ic"><use href="#ok"/></svg>بيع سريع بالكلافيي واختصارات F1، F2...</li>
+            <li><svg class="ic"><use href="#ok"/></svg>سكانير USB، ولا تليفونك يولّي سكانير</li>
+            <li><svg class="ic"><use href="#ok"/></svg>طابعة فواتير USB</li>
+          </ul>
+          <div class="go">
+            <button class="btn b-ms js-ms" type="button" data-plan="نسخة البيسي"><svg class="ic"><use href="#ms"/></svg>جرّب مجانا 3 أيام</button>
+            <p class="how">نكملو معاك في المسنجر ونفهموك كيفاش تنصبو</p>
+          </div>
+        </article>
 
-        <button class="btn b-main trial js-trial" type="button"><svg class="ic"><use href="#dl"/></svg>جرّب مجانا 3 أيام</button>
+        <article class="tier best">
+          <span class="ribbon">الأكثر توفير</span>
+          <div class="devs"><svg><use href="#pc"/></svg><svg><use href="#phone"/></svg></div>
+          <h3>البيسي + الهاتف</h3>
+          <p class="for">البيسي في الكاس، والعمال بالتليفونات</p>
+          <div class="amount"><s class="num">16800</s><b class="num">10900</b><small>DA</small></div>
+          <p class="once">دفعة وحدة، مدى الحياة</p>
+          <ul>
+            <li><svg class="ic"><use href="#ok"/></svg>كلش تاع نسخة البيسي</li>
+            <li><svg class="ic"><use href="#ok"/></svg>حتى 3 تليفونات للعمال، مربوطين بالبيسي</li>
+            <li><svg class="ic"><use href="#ok"/></svg>كل بيعة من التليفون تبان في البيسي</li>
+            <li><svg class="ic"><use href="#ok"/></svg>كي يقطع الوايفاي، البيع يكمل ويتبعث من بعد</li>
+          </ul>
+          <div class="go">
+            <button class="btn b-ms js-ms" type="button" data-plan="البيسي + الهاتف"><svg class="ic"><use href="#ms"/></svg>جرّب مجانا 3 أيام</button>
+            <p class="how">نكملو معاك في المسنجر ونفهموك كيفاش تنصبو</p>
+          </div>
+        </article>
       </div>
 
       <ul class="trust">
         <li><svg class="ic"><use href="#wifi"/></svg>يخدم بلا إنترنت</li>
         <li><svg class="ic"><use href="#gift"/></svg>التجربة بلا دفع</li>
         <li><svg class="ic"><use href="#unlock"/></svg>كامل المميزات مفتوحة</li>
-        <li><svg class="ic"><use href="#phone"/></svg>يخدم في تليفونك الأندرويد</li>
+        <li><svg class="ic"><use href="#phone"/></svg>أندرويد ولا بيسي Windows</li>
       </ul>
     </div>
   </section>
@@ -293,20 +359,23 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
       <h2>خلاص من الكرني والحسابات بالقلم؟</h2>
       <p class="lead">الديون المنسية، السلعة اللي تخلاص بلا ما تحس، والحساب اللي ما يخرجش في آخر النهار. DIR POS يرتبلك كلش في تليفون واحد.</p>
       <span class="dz">🇩🇿 صنع في الجزائر، للتجار الجزائريين</span>
-      <div class="cta-row"><a class="btn b-main" href="#order">حمّل التطبيق مجانا</a></div>
+      <div class="cta-row"><a class="btn b-main" href="#order">شوف العروض</a></div>
     </div>
   </section>
 
   <!-- 3. Made for -->
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <h2>مصمم خصيصا لـ</h2>
-      <div class="chips">
-        <span class="chip">🛒 مواد غذائية</span>
-        <span class="chip">🏪 ميني ماركت</span>
-        <span class="chip">📰 كشك KMS</span>
-        <span class="chip">🚬 Bureau de tabac</span>
-      </div>
+      <h2>يصلح لكل المحلات</h2>
+      <ul class="shops">
+        <li><img src="img/shop-grocery.webp" alt="مواد غذائية" width="360" height="432" loading="lazy"></li>
+        <li><img src="img/shop-wholesale.webp" alt="محل جملة" width="360" height="432" loading="lazy"></li>
+        <li><img src="img/shop-clothes.webp" alt="ملابس" width="360" height="432" loading="lazy"></li>
+        <li><img src="img/shop-cosmetics.webp" alt="كوسميتيك وعطور" width="360" height="432" loading="lazy"></li>
+        <li><img src="img/shop-phoneacc.webp" alt="إكسسوارات الهاتف" width="360" height="432" loading="lazy"></li>
+        <li><img src="img/shop-bakery.webp" alt="مخبزة وحلويات" width="360" height="432" loading="lazy"></li>
+      </ul>
+      <p class="lead">وأي محل آخر يبيع بالحبة، بالوزن ولا بالمتر.</p>
     </div>
   </section>
 
@@ -436,10 +505,11 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
       <div class="faq">
         <details><summary>واش يلزمني إنترنت؟</summary><p>لا. DIR POS يخدم كامل بلا إنترنت، والبيع ما يحبسش كي تقطع الكونيكسيون.</p></details>
         <details><summary>كيفاش نجرب قبل ما نشري؟</summary><p>حمّل التطبيق وجرّبو مجانا 3 أيام بكامل المميزات. وكي تشري، المعلومات اللي دخلتها في التجربة ما تضيعش.</p></details>
-        <details><summary>واش كاين اشتراك؟</summary><p>لا. تخلص مرة وحدة (7900 دج)، والرخصة تبقى مفعلة مدى الحياة.</p></details>
+        <details><summary>واش كاين اشتراك؟</summary><p>لا. تخلص مرة وحدة: 7900 دج للهاتف، 8900 دج للبيسي، ولا 10900 دج للبيسي + الهاتف. والرخصة تبقى مفعلة مدى الحياة.</p></details>
+        <details><summary>واش الفرق بين البيسي وحدو والبيسي + الهاتف؟</summary><p>البيسي وحدو: الكاس في البيسي، وتقدر تستعمل تليفونك كسكانير برك. البيسي + الهاتف: زيد على هذا، حتى 3 عمال يبيعو بالتليفونات تاعهم، وكل بيعة تبان مباشرة في البيسي.</p></details>
         <details><summary>واش يخدم مع الطابعة والسكانر؟</summary><p>إيه. يطبع على طابعات الفواتير والملصقات بالبلوتوث ولا USB، والسكان يكون بكاميرا التليفون.</p></details>
         <details><summary>كيفاش نزيد المنتجات تاعي؟</summary><p>تسكاني الباركود تاع المنتج وتلقاه جاهز بإسمو وصورتو، ولا تزيدو بيدك في ثواني.</p></details>
-        <details><summary>واش يخدم في أي تليفون؟</summary><p>يخدم في تليفونات الأندرويد.</p></details>
+        <details><summary>واش يخدم في أي تليفون ولا بيسي؟</summary><p>يخدم في تليفونات الأندرويد، وفي البيسي بـ Windows 10 ولا 11.</p></details>
         <details><summary>بأي لغة يخدم؟</summary><p>بالعربية وبالفرنسية، وتبدل بضغطة.</p></details>
       </div>
     </div>
@@ -449,19 +519,19 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
 <footer>
   <div class="wrap">
     <img src="img/logo-wide.webp" alt="DIR POS" width="520" height="174" loading="lazy">
-    <p>لوجيسيال كامل للمحل في تليفونك.</p>
-    <nav aria-label="روابط"><a href="#features">المميزات</a><a href="#how">كيفاش يخدم</a><a href="#order">السعر</a><a href="#faq">الأسئلة</a></nav>
+    <p>لوجيسيال كامل للمحل: هاتف، بيسي، ولا الزوج.</p>
+    <nav aria-label="روابط"><a href="#features">المميزات</a><a href="#how">كيفاش يخدم</a><a href="#order">العروض</a><a href="#faq">الأسئلة</a></nav>
     <p>© <span class="num" id="yr">2026</span> DIR POS</p>
   </div>
 </footer>
 
-<div class="bar" id="bar"><a class="btn b-main" href="#order">حمّل التطبيق مجانا</a></div>
+<div class="bar" id="bar"><a class="btn b-main" href="#order">شوف العروض</a></div>
 
 
 
 <dialog id="trialBox">
-  <h3>جرّب DIR POS مجانا 3 أيام</h3>
-  <p>اكتب اسمك ورقمك ونوع النشاط، والتحميل يبدا وحدو. بلا دفع، وكامل المميزات مفتوحة.</p>
+  <h3 id="boxTitle">جرّب DIR POS مجانا 3 أيام</h3>
+  <p id="boxText">اكتب اسمك ورقمك ونوع النشاط، والتحميل يبدا وحدو. بلا دفع، وكامل المميزات مفتوحة.</p>
   <form id="leadForm" novalidate>
     <div class="fld">
       <label for="l-name">الاسم ولا اسم المحل</label>
@@ -484,7 +554,7 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
       </select>
       <div class="err">اختار نوع النشاط.</div>
     </div>
-    <button class="btn b-main" type="submit"><svg class="ic"><use href="#dl"/></svg>حمّل التطبيق</button>
+    <button class="btn b-main" type="submit" id="boxBtn"><svg class="ic"><use href="#dl"/></svg>حمّل التطبيق</button>
     <div class="msg" id="leadMsg" role="status" aria-live="polite"></div>
   </form>
   <div class="dl" id="dlBox">
@@ -505,7 +575,7 @@ fbq('track', 'ViewContent', {content_name:'DIR POS', value:7900, currency:'DZD'}
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"واش يلزمني إنترنت؟","acceptedAnswer":{"@type":"Answer","text":"لا. DIR POS يخدم كامل بلا إنترنت."}},
 {"@type":"Question","name":"كيفاش نجرب قبل ما نشري؟","acceptedAnswer":{"@type":"Answer","text":"حمّل التطبيق وجرّبو مجانا 3 أيام بكامل المميزات."}},
-{"@type":"Question","name":"واش كاين اشتراك؟","acceptedAnswer":{"@type":"Answer","text":"لا. تخلص مرة وحدة (7900 دج)، والرخصة تبقى مفعلة مدى الحياة."}}
+{"@type":"Question","name":"واش كاين اشتراك؟","acceptedAnswer":{"@type":"Answer","text":"لا. تخلص مرة وحدة: 7900 دج للهاتف، 8900 دج للبيسي، ولا 10900 دج للبيسي + الهاتف."}}
 ]}
 </script>
 <script>
@@ -515,15 +585,30 @@ const APK_GENERAL_URL = "https://raw.githubusercontent.com/rami1456/dirpos/main/
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbzGfeBLcHIxixqZXsXXdLj0kuPpZv0_rE973_7g5BPMaJ2SJdGYgVq8J6_bBrjuaovDNw/exec";   // رابط Google Apps Script (/exec)
 const WA_NUMBER = "";   // رقم الواتساب بلا + مثلا 213550000000
 const WA_TEXT   = "السلام عليكم، حاب نعرف السعر والتفاصيل تاع DIR POS";
+const MESSENGER = "https://m.me/61596857314754";   // صفحة المسنجر
 /* ================================= */
 const $ = id => document.getElementById(id);
 $('yr').textContent = new Date().getFullYear();
 
-// Free trial window
+// Free trial window. Phone: the download starts. PC and PC + phone: the
+// details are saved too, then Messenger opens (we guide the install there).
 const box = $('trialBox');
-document.querySelectorAll('.js-trial').forEach(b => b.addEventListener('click', () => {
-  if (box.showModal) box.showModal(); else if (APK_URL) location.href = APK_URL;
-}));
+let plan = '';
+const PHONE_BTN = '<svg class="ic"><use href="#dl"/></svg>حمّل التطبيق';
+const MS_BTN = '<svg class="ic"><use href="#ms"/></svg>تواصل معنا';
+const openBox = p => {
+  plan = p;
+  $('boxTitle').textContent = p ? 'جرّب DIR POS: ' + p : 'جرّب DIR POS مجانا 3 أيام';
+  $('boxText').textContent = p
+    ? 'اكتب اسمك ورقمك ونوع النشاط، ومن بعد نكملو معاك في المسنجر ونفهموك كيفاش تنصبو.'
+    : 'اكتب اسمك ورقمك ونوع النشاط، والتحميل يبدا وحدو. بلا دفع، وكامل المميزات مفتوحة.';
+  $('boxBtn').innerHTML = p ? MS_BTN : PHONE_BTN;
+  $('leadMsg').className = 'msg';
+  if (!downloading) { lead.style.display = ''; $('dlBox').classList.remove('on'); }
+  $('inapp').classList.remove('on');
+  if (box.showModal) box.showModal(); else if (!p && APK_URL) location.href = APK_URL;
+};
+document.querySelectorAll('.js-trial').forEach(b => b.addEventListener('click', () => openBox('')));
 // Ads events (TikTok / Facebook pixels, when present)
 const track = (tt, fb, data) => { try { window.ttq && ttq.track(tt, data || {}); } catch (e) {} try { window.fbq && fb && fbq('track', fb, data || {}); } catch (e) {} };
 document.querySelectorAll('.js-trial').forEach(b => b.addEventListener('click', () => track('ClickButton', null, {content_name:'Essai gratuit'})));
@@ -574,7 +659,8 @@ async function download(url) {
   } finally { downloading = false; }
 }
 
-// Name + phone, saved in Google Sheets once per phone number, then the download
+// Name + phone, saved in Google Sheets once per phone number. Phone: the
+// download in the page. PC and PC + phone: Messenger opens.
 lead.addEventListener('submit', async e => {
   e.preventDefault();
   const f = lead.elements, phone = f.phone.value.replace(/\D/g, '');
@@ -583,16 +669,28 @@ lead.addEventListener('submit', async e => {
   const btn = lead.querySelector('button[type=submit]');
   if (btn.disabled) return;
   btn.disabled = true; btn.textContent = 'لحظة...';
+  const key = phone + '|' + plan;
   let sent = '';
   try { sent = localStorage.getItem('dirpos_lead') || ''; } catch (err) {}
-  if (sent !== phone) {
+  if (sent !== key) {
     try {
-      await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams({name:f.name.value.trim(), phone, shop:f.shop.value})});
-      try { localStorage.setItem('dirpos_lead', phone); } catch (err) {}
+      await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams({name:f.name.value.trim(), phone, shop: plan ? f.shop.value + ' · ' + plan : f.shop.value})});
+      try { localStorage.setItem('dirpos_lead', key); } catch (err) {}
     } catch (err) {}
-    track('SubmitForm', 'Lead', {content_name:f.shop.value, value:7900, currency:'DZD'});
+    if (plan) {
+      track('SubmitForm', 'Lead', {content_name: plan, value: plan === 'نسخة البيسي' ? 8900 : 10900, currency:'DZD'});
+      track('Contact', 'Contact', {content_name: plan});
+    } else track('SubmitForm', 'Lead', {content_name:f.shop.value, value:7900, currency:'DZD'});
   }
-  btn.disabled = false; btn.innerHTML = '<svg class="ic"><use href="#dl"/></svg>حمّل التطبيق';
+  if (plan) {
+    leadMsg.className = 'msg ok';
+    leadMsg.textContent = 'تسجلت معلوماتك ✅ راهو يتفتحلك المسنجر.';
+    btn.disabled = false; btn.innerHTML = MS_BTN;
+    const text = 'السلام عليكم، حاب نجرّب DIR POS: ' + plan + ' (' + f.name.value.trim() + ' · ' + phone + ')';
+    setTimeout(() => { location.href = MESSENGER + '?text=' + encodeURIComponent(text); }, 400);
+    return;
+  }
+  btn.disabled = false; btn.innerHTML = PHONE_BTN;
   // Inside TikTok / Facebook / Instagram the download does not work: Chrome.
   if (inApp) { lead.style.display = 'none'; $('inapp').classList.add('on'); return; }
   track('Download', null, {content_name:f.shop.value});
@@ -601,10 +699,10 @@ lead.addEventListener('submit', async e => {
   download(f.shop.value === 'مواد غذائية' ? APK_URL : APK_GENERAL_URL);
 });
 // Opened again in Chrome from the in-app browser: the form opens at once.
-if (new URLSearchParams(location.search).get('trial') === '1' && box.showModal) setTimeout(() => box.showModal(), 300);
+if (new URLSearchParams(location.search).get('trial') === '1' && box.showModal) setTimeout(() => openBox(''), 300);
 
 // Sticky download button on phones, hidden while the main button is on screen
-const bar = $('bar'), mainBtn = document.querySelector('.js-trial');
+const bar = $('bar'), mainBtn = document.querySelector('.tiers');
 addEventListener('scroll', () => {
   const r = mainBtn.getBoundingClientRect();
   bar.classList.toggle('show', scrollY > 500 && !(r.top < innerHeight && r.bottom > 0));
