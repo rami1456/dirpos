@@ -125,7 +125,7 @@ list.innerHTML=VIDEOS.map(v=>`
   <div class="sec-h"><div class="n">${v.id}</div><div><h2>${v.secName}</h2><small>${v.secSub}</small></div></div>
   <article class="card">
     <button class="thumb" data-v="${v.id}" aria-label="تفرّج: ${esc(v.title)}">
-      <img src="${v.cover}" alt="${esc(v.title)}" loading="lazy" width="960" height="540">
+      <img src="${v.cover}" alt="${esc(v.title)}" loading="lazy" width="1024" height="576">
       <span class="play"><i></i></span><span class="dur">${fmt(v.dur)}</span>
     </button>
     <div class="body">
