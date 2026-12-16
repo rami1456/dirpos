@@ -72,6 +72,12 @@ video{max-width:100%;max-height:100%;width:auto;height:100%;aspect-ratio:9/16;ba
 .chips button{flex-shrink:0;background:var(--card2);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}
 .chips button.act{border-color:var(--orange);color:var(--orange2)}
 body.lock{overflow:hidden}
+.vbox{position:relative}
+.spin{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
+.spin.on{display:grid}
+.spin i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--orange);animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#dbg{position:fixed;left:8px;bottom:8px;z-index:60;background:#000;color:#0f0;font:12px monospace;padding:4px 6px;border-radius:4px;direction:ltr}
 </style>
 </head>
 <body>
@@ -104,17 +110,18 @@ body.lock{overflow:hidden}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true">
   <div class="ov-top"><b id="ovt"></b><button class="x" id="x" aria-label="إغلاق">×</button></div>
-  <div class="vbox"><video id="v" controls playsinline preload="none" controlslist="nodownload"></video></div>
+  <div class="vbox"><video id="v" controls playsinline preload="none" controlslist="nodownload"></video><div class="spin" id="spin"><i></i></div></div>
   <div class="chips" id="chips"></div>
 </div>
 
+<script src="/js/hls.light.min.js" defer></script>
 <script>
 const VIDEOS=[
- {id:1,sec:"trade",secName:"التجارة",secSub:"الجزء الأول",title:"المنتجات والبيع",desc:"من لوحة التحكم حتى البيع والمشتريات.",dur:190,src:"/videos/dirpos-tuto-1.mp4",cover:"/img/cover-1.webp",
+ {id:1,sec:"trade",secName:"التجارة",secSub:"الجزء الأول",title:"المنتجات والبيع",desc:"من لوحة التحكم حتى البيع والمشتريات.",dur:190,src:"/videos/dirpos-tuto-1.mp4",hls:"/hls/v1/master.m3u8",cover:"/img/cover-1.webp",
   ch:[[2,"لوحة التحكم"],[14,"إضافة منتج جديد"],[75,"قائمة المنتجات"],[82,"البيع (نقدي، دين، مختلط)"],[131,"إرجاع منتج"],[147,"إنشاء باركود"],[164,"المشتريات واستلام السلعة"]]},
- {id:2,sec:"finance",secName:"المالية",secSub:"الجزء الثاني",title:"الصندوق، الديون والتقارير",desc:"تابع الدراهم تاعك: الصندوق، الديون، المصاريف والأرباح.",dur:95,src:"/videos/dirpos-tuto-2.mp4",cover:"/img/cover-2.webp",
+ {id:2,sec:"finance",secName:"المالية",secSub:"الجزء الثاني",title:"الصندوق، الديون والتقارير",desc:"تابع الدراهم تاعك: الصندوق، الديون، المصاريف والأرباح.",dur:95,src:"/videos/dirpos-tuto-2.mp4",hls:"/hls/v2/master.m3u8",cover:"/img/cover-2.webp",
   ch:[[2,"الصندوق"],[22,"الديون والتسديدات"],[48,"المصاريف"],[60,"التقارير ورأس المال"]]},
- {id:3,sec:"admin",secName:"الإدارة",secSub:"الجزء الثالث",title:"الخدامين والإعدادات",desc:"الموظفين والصلاحيات، سجل النشاط والإعدادات.",dur:154,src:"/videos/dirpos-tuto-3.mp4",cover:"/img/cover-3.webp",
+ {id:3,sec:"admin",secName:"الإدارة",secSub:"الجزء الثالث",title:"الخدامين والإعدادات",desc:"الموظفين والصلاحيات، سجل النشاط والإعدادات.",dur:154,src:"/videos/dirpos-tuto-3.mp4",hls:"/hls/v3/master.m3u8",cover:"/img/cover-3.webp",
   ch:[[2,"التنبيهات"],[14,"الموظفون والصلاحيات"],[55,"سجل النشاط"],[66,"الإعدادات"],[113,"البيع بالجملة والتجزئة"]]}
 ];
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
@@ -137,17 +144,46 @@ list.innerHTML=VIDEOS.map(v=>`
 
 const ov=document.getElementById("ov"),vid=document.getElementById("v"),chips=document.getElementById("chips"),ovt=document.getElementById("ovt");
 let cur=null;
+const spin=document.getElementById("spin");
+const DBG=/[?&]debug/.test(location.search); let t0=0;
+function dbg(m){ if(!DBG) return; let d=document.getElementById("dbg"); if(!d){d=document.createElement("div");d.id="dbg";document.body.appendChild(d);} d.textContent=m; console.log(m); }
+let hls=null;
+function attach(v,t){
+  if(hls){ hls.destroy(); hls=null; }
+  vid.removeAttribute("src");
+  const start=(t!=null&&t>0)?t:-1;
+  if(window.Hls && Hls.isSupported()){
+    hls=new Hls({startLevel:1,startPosition:start,capLevelToPlayerSize:true,maxBufferLength:20,backBufferLength:30,abrEwmaDefaultEstimate:800000});
+    hls.loadSource(v.hls); hls.attachMedia(vid);
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>vid.play().catch(()=>{}));
+    hls.on(Hls.Events.ERROR,(e,d)=>{ if(d.fatal){ hls.destroy(); hls=null; vid.src=v.src; if(start>0) vid.addEventListener("loadedmetadata",()=>{vid.currentTime=start;},{once:true}); vid.play().catch(()=>{}); } });
+  } else if(vid.canPlayType("application/vnd.apple.mpegurl")){
+    vid.src=v.hls;
+    vid.addEventListener("loadedmetadata",()=>{ if(start>0) vid.currentTime=start; },{once:true});
+    vid.play().catch(()=>{});
+  } else {
+    vid.src=v.src;
+    vid.addEventListener("loadedmetadata",()=>{ if(start>0) vid.currentTime=start; },{once:true});
+    vid.play().catch(()=>{});
+  }
+}
 function open(id,t,push){
   const v=VIDEOS.find(x=>x.id==id); if(!v) return;
-  if(cur!==v){
-    cur=v; vid.poster=v.cover; vid.src=v.src; ovt.textContent=v.secName+" · "+v.title;
-    chips.innerHTML=v.ch.map(c=>`<button data-t="${c[0]}">${esc(c[1])}</button>`).join("");
-  }
   ov.classList.add("on"); document.body.classList.add("lock");
-  const go=()=>{ if(t!=null) vid.currentTime=t; vid.play().catch(()=>{}); };
-  if(vid.readyState>=1) go(); else { vid.addEventListener("loadedmetadata",go,{once:true}); vid.load(); }
+  t0=performance.now(); spin.classList.add("on");
+  if(cur!==v){
+    cur=v; vid.poster=v.cover; ovt.textContent=v.secName+" · "+v.title;
+    chips.innerHTML=v.ch.map(c=>`<button data-t="${c[0]}">${esc(c[1])}</button>`).join("");
+    attach(v,t);
+  } else {
+    if(t!=null) vid.currentTime=t;
+    vid.play().catch(()=>{});
+  }
   if(push!==false) history.pushState({v:id},"","#v"+id);
 }
+vid.addEventListener("playing",()=>{ spin.classList.remove("on"); if(t0){ dbg("start "+Math.round(performance.now()-t0)+" ms"+(hls?" lvl "+hls.currentLevel:"")); t0=0; } });
+vid.addEventListener("waiting",()=>spin.classList.add("on"));
+vid.addEventListener("pause",()=>spin.classList.remove("on"));
 function close(back){
   vid.pause(); ov.classList.remove("on"); document.body.classList.remove("lock");
   if(back!==false && location.hash.startsWith("#v")) history.back();
@@ -160,7 +196,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape" && ov.classList.con
 vid.addEventListener("timeupdate",()=>{ if(!cur) return; let i=0; cur.ch.forEach((c,k)=>{ if(vid.currentTime>=c[0]) i=k; }); [...chips.children].forEach((b,k)=>b.classList.toggle("act",k===i)); });
 window.addEventListener("popstate",()=>{ const m=location.hash.match(/^#v(\d)$/); if(m) open(+m[1],null,false); else if(ov.classList.contains("on")) close(false); });
 // direct link: /#v1 , /#v2 , /#v3 opens the video (needs a tap to start sound on some phones)
-(function(){ const m=location.hash.match(/^#v(\d)$/); if(m){ const v=VIDEOS.find(x=>x.id==m[1]); if(v){ cur=v; vid.poster=v.cover; vid.src=v.src; ovt.textContent=v.secName+" · "+v.title; chips.innerHTML=v.ch.map(c=>`<button data-t="${c[0]}">${esc(c[1])}</button>`).join(""); ov.classList.add("on"); document.body.classList.add("lock"); history.replaceState(null,"",location.pathname); history.pushState({v:v.id},"","#v"+v.id); } } })();
+(function(){ const m=location.hash.match(/^#v(\d)$/); if(m){ const v=VIDEOS.find(x=>x.id==m[1]); if(v){ cur=v; vid.poster=v.cover; window.addEventListener("load",()=>attach(v,null)); ovt.textContent=v.secName+" · "+v.title; chips.innerHTML=v.ch.map(c=>`<button data-t="${c[0]}">${esc(c[1])}</button>`).join(""); ov.classList.add("on"); document.body.classList.add("lock"); history.replaceState(null,"",location.pathname); history.pushState({v:v.id},"","#v"+v.id); } } })();
 </script>
 </body>
 </html>
