@@ -10,6 +10,21 @@
 <meta property="og:description" content="اختار المجال تاعك والتحميل يبدا ديراكت.">
 <meta property="og:image" content="/img/logo-wide.webp">
 <link rel="icon" href="/img/icon.png">
+<!-- TikTok Pixel -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DC4B2ABC77U7FA4HER00');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1138400872515573');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1138400872515573&ev=PageView&noscript=1"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -194,6 +209,7 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
 
       <div class="status" id="status">
         <b>✓ التحميل بدا.</b> استنّى حتى يكمل، ومن بعد تبّع <a href="#steps">الخطوات اللي تحت</a> باش تثبّت التطبيق.
+        <div id="redl" style="display:none;margin-top:8px;font-size:13px"><a href="#" id="redlA">ما تحمّلش؟ عاود التحميل</a></div>
       </div>
       <div class="trust"><span>مجاني 3 أيام</span><span>يخدم بلا أنترنت</span><span>بالعربية</span></div>
     </div>
@@ -329,12 +345,30 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
 (function(){
   var st=document.getElementById('status');
   document.querySelectorAll('.tile').forEach(function(t){
-    t.addEventListener('click',function(){
+    t.addEventListener('click',function(e){
+      e.preventDefault();
+      var kind=t.getAttribute('data-kind')||'other';
+      var href=t.getAttribute('href');
+      var done=null;try{done=localStorage.getItem('dirpos_dl');}catch(x){}
+      if(done||window.__dirposDl){
+        document.getElementById('redl').style.display='block';
+      }else{
+        window.__dirposDl=href;
+        try{localStorage.setItem('dirpos_dl',href);}catch(x){}
+        try{if(window.ttq)ttq.track('Download',{content_id:'dirpos-'+kind,content_type:'product',content_name:'DIR POS '+kind,content_category:kind});}catch(x){}
+        try{if(window.fbq)fbq('track','Lead',{content_name:'DIR POS '+kind,content_category:kind});}catch(x){}
+        setTimeout(function(){location.href=href},350);
+      }
       document.querySelectorAll('.tile.on').forEach(function(o){o.classList.remove('on')});
       t.classList.add('on');
       st.style.display='block';
       setTimeout(function(){document.getElementById('steps').scrollIntoView({behavior:'smooth'})},2500);
     });
+  });
+  document.getElementById('redlA').addEventListener('click',function(e){
+    e.preventDefault();
+    var h=window.__dirposDl;try{h=h||localStorage.getItem('dirpos_dl');}catch(x){}
+    location.href=h||'/dl/general';
   });
   var ua=navigator.userAgent||'';
   if(/FBAN|FBAV|FB_IAB|Instagram|musical_ly|Bytedance|TikTok|Snapchat|Messenger/i.test(ua)){
