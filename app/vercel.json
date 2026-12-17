@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/dl/food", "destination": "https://github.com/rami1456/dirpos/raw/main/DIR_POS_TEST.apk", "permanent": false },
+    { "source": "/dl/general", "destination": "https://github.com/rami1456/dirpos/raw/main/DIR_POS_General_TEST.apk", "permanent": false },
+    { "source": "/dl/gaming", "destination": "https://github.com/rami1456/dirpos/raw/main/DIR_POS_Gaming.apk", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] }
+  ]
+}
