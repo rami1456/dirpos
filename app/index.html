@@ -48,7 +48,7 @@ header img{height:54px;width:auto}
 .tile .lbl{background:var(--grad);font-weight:900;font-size:16.5px;text-align:center;padding:7px 6px;line-height:1.35}
 .tile .pic{flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,#2a1606,#0d0d0f 70%);aspect-ratio:1.12}
 .tile .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.tile .pic img.contain{object-fit:contain;padding:8px}
+.tile .pic img.contain{object-fit:contain;padding:6px}
 .tile .go{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold);padding:7px 4px 8px;background:#101012}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:stretch}
 .tile.wide .lbl{display:flex;align-items:center;justify-content:center;flex:1;font-size:18px}
@@ -87,13 +87,13 @@ header img{height:54px;width:auto}
 .dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1}
 .dlg{position:absolute;z-index:2;left:12px;right:12px;top:50%;transform:translateY(-50%);background:#fff;border-radius:20px;padding:16px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .dlg.bottom{top:auto;bottom:10px;transform:none}
-.dlg h4{font-size:13.5px;font-weight:700;margin-bottom:6px}
+.dlg h4{font-size:12.5px;font-weight:700;margin-bottom:6px}
 .dlg p{font-size:11px;color:#444;line-height:1.55}
 .btns{display:flex;justify-content:flex-start;gap:6px;margin-top:12px;direction:rtl}
-.b{padding:5px 11px;border-radius:16px;font-weight:700;color:#1a73e8;font-size:11.5px;position:relative}
+.b{padding:5px 11px;border-radius:16px;font-weight:700;color:#1a73e8;font-size:11px;position:relative;white-space:nowrap}
 .b.hl{background:#1a73e8;color:#fff}
 .b.mute{color:#666}
-.tap{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid var(--or);background:rgba(255,106,0,.25);box-shadow:0 0 0 6px rgba(255,106,0,.18);z-index:5;animation:pulse 1.4s infinite;pointer-events:none}
+.tap{position:absolute;left:-6px;bottom:-16px;width:26px;height:26px;border-radius:50%;border:3px solid var(--or);background:rgba(255,106,0,.18);box-shadow:0 0 0 5px rgba(255,106,0,.15);z-index:5;animation:pulse 1.4s infinite;pointer-events:none}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
 .appbar{background:#fff;padding:10px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e5e5ea}
 .url{background:#eef0f3;border-radius:16px;padding:5px 10px;font-size:10px;color:#555;flex:1;direction:ltr;text-align:left}
@@ -119,6 +119,7 @@ header img{height:54px;width:auto}
 .chips span.on{background:#d3e3fd;border-color:#d3e3fd;font-weight:700}
 .set-row{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:10px;border-radius:16px;padding:12px;position:relative}
 .sw{width:36px;height:20px;border-radius:12px;background:#1a73e8;position:relative;flex:0 0 auto}
+.sw .tap{left:-14px;bottom:-18px}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff}
 .appico{width:46px;height:46px;border-radius:12px;display:block;margin:0 auto 8px}
 .pp{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;margin-bottom:6px}
@@ -156,7 +157,7 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
       <div class="grid">
         <a class="tile" href="/dl/gaming" data-kind="gaming">
           <div class="lbl">صالة ألعاب</div>
-          <div class="pic"><img class="contain" src="/img/gaming.webp" alt="صالة ألعاب" loading="eager"></div>
+          <div class="pic" style="background:#000"><img class="contain" src="/img/gaming.webp" alt="صالة ألعاب" loading="eager"></div>
           <div class="go"><svg class="dlic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>حمّل</div>
         </a>
         <a class="tile" href="/dl/food" data-kind="food">
@@ -215,8 +216,8 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
       <div class="dlg bottom">
         <h4>هل تريد تنزيل الملف رغم ذلك؟</h4>
         <p>قد يتسبب هذا النوع من الملفات في إلحاق الضرر بجهازك.<br><b dir="ltr">DIR_POS.apk</b></p>
-        <div class="btns"><span class="b hl">تنزيل على أي حال</span><span class="b mute">إلغاء</span></div>
-        <div class="tap" style="right:28px;bottom:4px"></div>
+        <div class="btns"><span class="b hl"><i class="tap"></i>تنزيل على أي حال</span><span class="b mute">إلغاء</span></div>
+        
       </div>
     </div></div>
   </div>
@@ -231,8 +232,8 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
         <div class="r"><div class="ic dl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></div>
           <div style="flex:1"><div style="font-weight:700" dir="ltr">DIR_POS.apk</div><small>اكتمل التنزيل</small></div></div>
         <div class="bar"><i></i></div>
-        <div class="btns"><span class="b hl" style="position:relative">فتح</span></div>
-        <div class="tap" style="right:8px;bottom:0"></div>
+        <div class="btns"><span class="b hl"><i class="tap"></i>فتح</span></div>
+        
       </div>
       <div class="notif" style="opacity:.55"><div class="r"><div class="ic" style="background:#25d366"></div><div><div style="font-weight:700">واتساب</div><small>رسالة جديدة</small></div></div></div>
     </div></div>
@@ -246,9 +247,9 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
       <div class="sb"><span>12:32</span><span><i></i></span></div>
       <div class="appbar">التنزيلات</div>
       <div class="chips"><span class="on">التنزيلات</span><span>الصور</span><span>الفيديوهات</span><span>المستندات</span></div>
-      <div class="row hl"><div class="ic apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M6 18c0 .6.4 1 1 1h1v3a1.5 1.5 0 003 0v-3h2v3a1.5 1.5 0 003 0v-3h1c.6 0 1-.4 1-1V8H6v10zM3.5 8A1.5 1.5 0 002 9.5v7a1.5 1.5 0 003 0v-7A1.5 1.5 0 003.5 8zm17 0A1.5 1.5 0 0019 9.5v7a1.5 1.5 0 003 0v-7A1.5 1.5 0 0020.5 8zM15.5 2.2l1.3-1.3-.7-.7-1.5 1.5A6 6 0 0012 1c-.9 0-1.8.2-2.6.6L7.9.2l-.7.7 1.3 1.3A6 6 0 006 7h12a6 6 0 00-2.5-4.8z"/></svg></div>
+      <div class="row hl"><i class="tap" style="left:22px;top:22px"></i><div class="ic apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M6 18c0 .6.4 1 1 1h1v3a1.5 1.5 0 003 0v-3h2v3a1.5 1.5 0 003 0v-3h1c.6 0 1-.4 1-1V8H6v10zM3.5 8A1.5 1.5 0 002 9.5v7a1.5 1.5 0 003 0v-7A1.5 1.5 0 003.5 8zm17 0A1.5 1.5 0 0019 9.5v7a1.5 1.5 0 003 0v-7A1.5 1.5 0 0020.5 8zM15.5 2.2l1.3-1.3-.7-.7-1.5 1.5A6 6 0 0012 1c-.9 0-1.8.2-2.6.6L7.9.2l-.7.7 1.3 1.3A6 6 0 006 7h12a6 6 0 00-2.5-4.8z"/></svg></div>
         <div><div class="t" dir="ltr">DIR_POS.apk</div><div class="s">97 ميغابايت · الآن</div></div>
-        <div class="tap" style="left:40px;top:6px"></div></div>
+        </div>
       <div class="row"><div class="ic" style="background:#e0e0e6"></div><div><div class="t">IMG_2041.jpg</div><div class="s">2.1 ميغابايت · أمس</div></div></div>
       <div class="row"><div class="ic" style="background:#e0e0e6"></div><div><div class="t">facture.pdf</div><div class="s">380 كيلوبايت · 12 ديسمبر</div></div></div>
     </div></div>
@@ -265,8 +266,8 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
       <div class="dlg">
         <h4>تثبيت تطبيقات غير معروفة</h4>
         <p>لأسباب أمنية، غير مسموح لهاتفك بتثبيت تطبيقات غير معروفة من هذا المصدر. يمكنك تغيير ذلك في الإعدادات.</p>
-        <div class="btns"><span class="b hl">الإعدادات</span><span class="b mute">إلغاء</span></div>
-        <div class="tap" style="right:22px;bottom:2px"></div>
+        <div class="btns"><span class="b hl"><i class="tap"></i>الإعدادات</span><span class="b mute">إلغاء</span></div>
+        
       </div>
     </div></div>
   </div>
@@ -277,12 +278,12 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
       <p>حرّك الزر حتى يولّي <b>أزرق</b>، ومن بعد اضغط على سهم الرجوع (←) فوق ولا زر الرجوع تاع الهاتف. يرجعلك التثبيت وحدو.</p></div></div>
     <div class="phone"><div class="scr">
       <div class="sb"><span>12:33</span><span><i></i></span></div>
-      <div class="appbar"><span style="font-size:16px;position:relative">→<div class="tap" style="right:-12px;top:-10px;animation-delay:.7s"></div></span> تثبيت تطبيقات غير معروفة</div>
+      <div class="appbar"><span style="font-size:16px;position:relative">→</span> تثبيت تطبيقات غير معروفة</div>
       <div style="padding:16px 14px 4px;display:flex;align-items:center;gap:10px">
         <div class="ic" style="background:conic-gradient(#ea4335 0 33%,#fbbc04 0 66%,#34a853 0);border-radius:50%"></div>
         <div style="font-weight:700;font-size:13px">Chrome</div></div>
       <div class="set-row"><div><div style="font-weight:700;font-size:12px">السماح من هذا المصدر</div><div style="font-size:9.5px;color:#666">مسموح</div></div>
-        <div class="sw"></div><div class="tap" style="left:8px;top:8px"></div></div>
+        <div class="sw"><i class="tap"></i></div></div>
       <p style="padding:4px 16px;font-size:9.5px;color:#666;line-height:1.6">تكون بياناتك وهاتفك أكثر عرضة للهجوم من التطبيقات غير المعروفة.</p>
     </div></div>
     <div class="note"><b>علاش هاذ الخطوة؟</b> الهاتف يسمح غير بتطبيقات Play Store. هاذ الزر يخلّيه يثبّت DIR POS برك من Chrome (ولا من «الملفات»). تديرها مرّة وحدة، ومن بعد تقدر تطفيه كيما تحب.</div>
@@ -299,8 +300,8 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
         <img class="appico" src="/img/icon.png" alt="">
         <h4 style="text-align:center">DIR POS</h4>
         <p style="text-align:center">هل تريد تثبيت هذا التطبيق؟</p>
-        <div class="btns" style="justify-content:center"><span class="b hl">تثبيت</span><span class="b mute">إلغاء</span></div>
-        <div class="tap" style="right:58px;bottom:2px"></div>
+        <div class="btns" style="justify-content:center"><span class="b hl"><i class="tap"></i>تثبيت</span><span class="b mute">إلغاء</span></div>
+        
       </div>
     </div></div>
   </div>
@@ -316,7 +317,7 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
         <div style="font-weight:700;font-size:14px">DIR POS</div>
         <div class="ok">✓ تم تثبيت التطبيق</div>
       </div>
-      <div class="bottom-btns"><span class="hl">فتح<div class="tap" style="right:30px;top:-4px"></div></span><span>تم</span></div>
+      <div class="bottom-btns"><span class="hl"><i class="tap"></i>فتح</span><span>تم</span></div>
     </div></div>
   </div>
 
