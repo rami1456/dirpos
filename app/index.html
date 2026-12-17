@@ -148,6 +148,25 @@ header img{height:54px;width:auto}
 .final{text-align:center;margin-top:24px}
 .final a{display:inline-block;background:var(--grad);color:#fff;text-decoration:none;font-weight:900;font-size:17px;padding:12px 26px;border-radius:14px;box-shadow:0 8px 24px rgba(255,90,0,.35)}
 footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
+
+/* prices */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 12px 14px;display:flex;flex-direction:column}
+.pc.hot{border:2px solid var(--or);background:linear-gradient(180deg,#1d1209,var(--card) 45%);box-shadow:0 0 22px rgba(255,106,0,.25)}
+.pc .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11.5px;font-weight:800;border-radius:8px;padding:1px 10px;white-space:nowrap}
+.pc h3{text-align:center;font-size:17px;font-weight:900;margin-bottom:2px}
+.pc .for{text-align:center;color:var(--mut);font-size:12.5px;line-height:1.45;margin-bottom:10px}
+.pc .amt{text-align:center;font-size:27px;font-weight:900;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .amt small{font-size:15px}
+.pc .per{text-align:center;font-size:12.5px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.pc ul{list-style:none;font-size:13px;line-height:1.5}
+.pc li{padding:3px 0}
+.pc li::before{content:"✓ ";color:var(--or);font-weight:900}
+.pc .ren{margin-top:10px;background:#101012;border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center;font-size:12.5px;font-weight:700}
+.pc .ren b{color:var(--gold)}
+.price-note{margin-top:12px;background:#1f1608;border:1px dashed #6b4300;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#ffd9a8;text-align:center}
+.price-note b{color:#fff}
+@media (max-width:360px){.prices{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -214,6 +233,36 @@ footer{text-align:center;color:#6d6d75;font-size:12px;margin-top:28px}
       <div class="trust"><span>مجاني 3 أيام</span><span>يخدم بلا أنترنت</span><span>بالعربية</span></div>
     </div>
   </section>
+
+  <h2 class="sec-t" id="prices">الأسعار <span>بعد التجربة</span></h2>
+  <p class="sec-s">جرّب 3 أيام مجاناً، ومن بعد اختار النسخة اللي تناسبك.</p>
+  <div class="prices">
+    <div class="pc">
+      <h3>نسخة أوفلاين</h3>
+      <div class="for">تخدم في المحل على نفس الهاتف</div>
+      <div class="amt">5 900 <small>دج</small></div>
+      <div class="per">تخلّص مرة وحدة، لمدى الحياة</div>
+      <ul>
+        <li>تخدم بلا أنترنت</li>
+        <li>بلا اشتراك</li>
+        <li>كلش في الهاتف تاعك</li>
+      </ul>
+    </div>
+    <div class="pc hot">
+      <span class="badge">تابع محلك من بعيد</span>
+      <h3>نسخة أونلاين</h3>
+      <div class="for">تشوف الخدّامين والمبيعات وين ما كنت</div>
+      <div class="amt">7 900 <small>دج</small></div>
+      <div class="per">العام الأول</div>
+      <ul>
+        <li>تتبّع الخدّامين والمبيعات من بعيد</li>
+        <li>مزامنة بين الأجهزة</li>
+        <li>نسخة احتياطية (باكاب)</li>
+      </ul>
+      <div class="ren">التجديد: <b>3 500 دج</b> في العام</div>
+    </div>
+  </div>
+  <div class="price-note">إذا ما جدّدتش الأونلاين، التطبيق <b>يبقى يخدم أوفلاين</b> على نفس الهاتف. غير المتابعة من بعيد والمزامنة والباكاب يحبسو.</div>
 
   <h2 class="sec-t" id="steps">كيفاش <span>تثبّت التطبيق</span></h2>
   <p class="sec-s">التطبيق ما يجيش من Play Store، لهذا الهاتف يسقسيك شوية أسئلة.<br>عادي، تبّع الصور خطوة بخطوة.</p>
