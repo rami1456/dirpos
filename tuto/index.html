@@ -59,6 +59,15 @@ section{padding:22px 0 6px}
 .cta p{color:var(--muted);font-size:14px;margin:4px 0 14px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-weight:700;padding:11px 22px;border-radius:12px}
 footer{color:var(--muted);text-align:center;font-size:13px;padding:22px 0 34px;font-family:var(--f)}
+.price{display:grid;gap:12px;margin:6px 0 4px}
+@media(min-width:760px){.price{grid-template-columns:1fr 1fr}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.pc.on{border-color:rgba(240,90,10,.55);background:linear-gradient(135deg,rgba(240,90,10,.14),rgba(255,138,31,.04))}
+.pc h3{font-size:18px;font-weight:700}
+.pc .amt{font-family:var(--f);font-weight:800;font-size:30px;color:var(--orange2);direction:ltr;text-align:right;margin-top:4px}
+.pc .amt small{font-family:"El Messiri",var(--f);font-size:15px;font-weight:600;color:var(--text)}
+.pc .plus{font-family:var(--f);font-weight:700;font-size:15px;color:var(--text);margin-top:2px}
+.pc p{color:var(--muted);font-size:14px;margin-top:6px}
 /* player */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
 .ov.on{display:flex}
@@ -98,11 +107,30 @@ body.lock{overflow:hidden}
     </nav>
   </div>
 
+
+  <section id="prix" style="padding-top:8px">
+    <div class="sec-h"><div class="n">دج</div><div><h2>الأسعار</h2><small>تجربة مجانية 7 أيام قبل ما تشري</small></div></div>
+    <div class="price">
+      <div class="pc">
+        <h3>النسخة بلا أنترنت</h3>
+        <div class="amt">7 900 <small>دج</small></div>
+        <div class="plus">مرة وحدة برك</div>
+        <p>يخدم على الهاتف بلا أنترنت، وتتبّع خدّامك في نفس الهاتف.</p>
+      </div>
+      <div class="pc on">
+        <h3>النسخة المتصلة</h3>
+        <div class="amt">7 900 <small>دج</small></div>
+        <div class="plus">+ 3 500 دج كل عام</div>
+        <p>عدة هواتف لنفس المحل، تتبّع المبيعات من بعيد، ونسخة احتياطية في السيرفر.</p>
+      </div>
+    </div>
+  </section>
+
   <div id="list"></div>
 
   <div class="cta">
     <h4>ما جرّبتش DIR POS مازال؟</h4>
-    <p>جرّبو مجانا 3 أيام على هاتفك.</p>
+    <p>جرّبو مجانا 7 أيام على هاتفك.</p>
     <a class="btn" href="https://dirpos.pages.dev">حمّل التطبيق</a>
   </div>
   <footer>DIR POS © 2026</footer>
