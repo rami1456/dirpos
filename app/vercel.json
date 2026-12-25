@@ -1,23 +1,100 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/dl/food", "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_TEST.apk" },
-    { "source": "/dl/general", "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_General_TEST.apk" },
-    { "source": "/dl/gaming", "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_Gaming.apk" }
+    {
+      "source": "/dl/food",
+      "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_TEST.apk"
+    },
+    {
+      "source": "/dl/general",
+      "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_General_TEST.apk"
+    },
+    {
+      "source": "/dl/gaming",
+      "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_Gaming.apk"
+    },
+    {
+      "source": "/dl/clothing",
+      "destination": "https://raw.githubusercontent.com/rami1456/dirpos/main/DIR_POS_Vetements.apk"
+    }
   ],
   "headers": [
-    { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] },
-    { "source": "/dl/food", "headers": [
-      { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-      { "key": "Content-Disposition", "value": "attachment; filename=\"DIR_POS.apk\"" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" } ] },
-    { "source": "/dl/general", "headers": [
-      { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-      { "key": "Content-Disposition", "value": "attachment; filename=\"DIR_POS.apk\"" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" } ] },
-    { "source": "/dl/gaming", "headers": [
-      { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-      { "key": "Content-Disposition", "value": "attachment; filename=\"DIR_POS_Gaming.apk\"" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" } ] }
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/dl/food",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"DIR_POS.apk\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/dl/general",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"DIR_POS.apk\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/dl/gaming",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"DIR_POS_Gaming.apk\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/dl/clothing",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"DIR_POS_Vetements.apk\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
   ]
 }
